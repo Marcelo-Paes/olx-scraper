@@ -4,7 +4,9 @@ import pandas as pd
 import sys
 import asyncio
 import io
-
+# Força a instalação do Playwright/Chromium se ele não for encontrado ao iniciar
+if not os.path.exists('/opt/render/.cache/ms-playwright'):
+    subprocess.run(["playwright", "install", "chromium"])
 # ==========================================
 # CORREÇÃO OBRIGATÓRIA PARA WINDOWS
 # ==========================================
